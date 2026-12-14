@@ -35,17 +35,17 @@ jobs:
           # Pehla Short
           python generate_data.py
           python make_video.py
-          python upload_youtube.py "Viral_Short.mp4" "Quiz Short 1 - Can You Solve? #shorts"
-          rm -f Viral_Short.mp4 voice_*.mp3 temp_q_*.png hook_*.png
+          python upload_youtube.py "Viral_Quiz_Video.mp4" "Quiz Short 1 - Can You Solve? #shorts"
+          rm -f Viral_Quiz_Video.mp4 voice_*.mp3 temp_q_*.png hook_*.png
 
           # Doosra Short
           python generate_data.py
           python make_video.py
-          python upload_youtube.py "Viral_Short.mp4" "Quiz Short 2 - Only 1% Can Answer! #shorts"
-          rm -f Viral_Short.mp4 voice_*.mp3 temp_q_*.png hook_*.png
+          python upload_youtube.py "Viral_Quiz_Video.mp4" "Quiz Short 2 - Only 1% Can Answer! #shorts"
+          rm -f Viral_Quiz_Video.mp4 voice_*.mp3 temp_q_*.png hook_*.png
 
           # Teesra Short
           python generate_data.py
           python make_video.py
-          python upload_youtube.py "Viral_Short.mp4" "Quiz Short 3 - Test Your Brain! #shorts"
-          rm -f Viral_Short.mp4 voice_*.mp3 temp_q_*.png hook_*.png
+          python upload_youtube.py "Viral_Quiz_Video.mp4" "Quiz Short 3 - Test Your Brain! #shorts"
+          rm -f Viral_Quiz_Video.mp4 voice_*.mp3 temp_q_*.png hook_*.png
