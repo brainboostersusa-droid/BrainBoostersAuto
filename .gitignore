@@ -4,3 +4,4 @@ voice_*.mp3
 *.mp4 
 temp_q_*.png 
 __pycache__/ 
+token.json 
