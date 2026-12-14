@@ -1,6 +1,5 @@
 import os
-import datetime
-import random
+import sys
 import google_auth_oauthlib.flow
 import googleapiclient.discovery
 import googleapiclient.errors
@@ -30,13 +29,14 @@ def get_authenticated_service():
 def upload_video():
     youtube = get_authenticated_service()
     
-    topics = ["US Presidents", "American History", "US Geography", "General Knowledge", "Famous Landmarks"]
-    selected_topic = random.choice(topics)
-    current_date = datetime.datetime.now().strftime("%d %b %Y")
-    
-    title = f"{selected_topic} Quiz! Can You Score 3/3? 🧠 ({current_date}) #shorts"
-    description = f"Test your knowledge on {selected_topic}! Let us know your score in the comments below. Don't forget to subscribe to Brain Boosters for daily quizzes! #quiz #trivia #{selected_topic.replace(' ', '')}"
-    tags = ["quiz", "trivia", selected_topic.lower(), "brain boosters", "generalknowledge"]
+    if len(sys.argv) < 2:
+        print("Error: Video file aur title pass karein.")
+        return
+
+    video_file = sys.argv[1]
+    title = sys.argv[2]
+    description = "Test your knowledge! #shorts #quiz #trivia"
+    tags = ["quiz", "trivia", "shorts"]
 
     body = {
         'snippet': {
@@ -51,7 +51,7 @@ def upload_video():
         }
     }
 
-    media = MediaFileUpload("Viral_Quiz_Video.mp4", chunksize=-1, resumable=True)
+    media = MediaFileUpload(video_file, chunksize=-1, resumable=True)
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
     print(f"Uploading: {title}")

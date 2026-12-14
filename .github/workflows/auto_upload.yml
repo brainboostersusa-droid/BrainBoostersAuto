@@ -22,28 +22,30 @@ jobs:
           python -m pip install --upgrade pip
           pip install google-api-python-client google-auth-oauthlib google-auth-httplib2 requests moviepy==1.0.3 pillow edge-tts
 
-      - name: Clean old files
-        run: |
-          rm -f Viral_Quiz_Video.mp4
-          rm -f quiz_data.json
-          rm -f voice_*.mp3
-          rm -f temp_q_*.png
-
       - name: Create client_secrets.json
         run: echo '${{ secrets.CLIENT_SECRETS_JSON }}' > client_secrets.json
 
       - name: Create token.json
         run: echo '${{ secrets.TOKEN_JSON }}' > token.json
 
-      - name: Generate Quiz Data
+      - name: Generate and Upload 3 Shorts
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          sed -i "s/YOUR_GROQ_KEY/$GROQ_API_KEY/g" generate_data.py || true
+          # Pehla Short
           python generate_data.py
+          python make_video.py
+          python upload_youtube.py "Viral_Short.mp4" "Quiz Short 1 - Can You Solve? #shorts"
+          rm -f Viral_Short.mp4 voice_*.mp3 temp_q_*.png hook_*.png
 
-      - name: Create Video
-        run: python make_video.py
+          # Doosra Short
+          python generate_data.py
+          python make_video.py
+          python upload_youtube.py "Viral_Short.mp4" "Quiz Short 2 - Only 1% Can Answer! #shorts"
+          rm -f Viral_Short.mp4 voice_*.mp3 temp_q_*.png hook_*.png
 
-      - name: Upload to YouTube
-        run: python upload_youtube.py
+          # Teesra Short
+          python generate_data.py
+          python make_video.py
+          python upload_youtube.py "Viral_Short.mp4" "Quiz Short 3 - Test Your Brain! #shorts"
+          rm -f Viral_Short.mp4 voice_*.mp3 temp_q_*.png hook_*.png
